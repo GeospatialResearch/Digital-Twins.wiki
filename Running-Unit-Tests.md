@@ -1,6 +1,10 @@
 The two reccomended python test frameworks we support are `pytest` and `unittest`.
 
-## unittest
+## Running tests on GitHub Actions
+We have an action workflow for running unit tests to check for regressions on pull requests as part of our CI strategy. The packages for the testing are configured by `Dockerfile.unittest`. 
+
+## Running tests locally
+### unittest
 To run all unit tests using unittest:
 1. Begin by installing unittest:
     ```bash
@@ -12,7 +16,7 @@ To run all unit tests using unittest:
     python -m unittest
     ```
 
-## pytest
+### pytest
 To run all unit tests using pytest:
 
 1. Begin by installing pytest:
