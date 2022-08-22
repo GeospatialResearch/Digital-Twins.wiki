@@ -1,7 +1,7 @@
 The two recommended python test frameworks we support are `pytest` and `unittest`.
 
 ## Running tests on GitHub Actions
-We have an action workflow for running unit tests to check for regressions on pull requests as part of our CI strategy. The packages for the testing are configured by `Dockerfile.unittest`. 
+We have an action workflow for running unit tests to check for regressions on pull requests as part of our CI strategy. The packages for the testing are configured by the same `environment.yml` file used for production and development.
 
 ## Running tests locally
 ### unittest
