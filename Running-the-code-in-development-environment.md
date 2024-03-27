@@ -30,8 +30,14 @@ conda install mamba
 mamba env create -f environment.yml
 mamba activate digitaltwin
 ```
-Add this conda environment as your python environment in your IDE for better documentation and code completion.
+Add this conda environment as your Python environment in your IDE for better documentation and code completion.
 
+SET ENV VARIABLES todo
+DOCKER COMPOSE BUILD
+DOCKER COMPOSE DEV
+RUN BACKEND FLASK
+RUN CELERY
+RUN RUN_ALL
 
 `docker compose -f docker-compose.yml -f docker-compose-dev.yml`
 If you are using Linux you can set this as an alias to reduce typing by adding a line such as the following to your `~/.bashrc` and restarting your terminal.
