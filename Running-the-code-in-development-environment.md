@@ -12,7 +12,7 @@ We recommend PyCharm as an IDE, although others can be used we will not be able 
 
 ## Run visualisation web server locally:
 There is no recommend way to run the web server locally. We strongly recommend using Docker.
-eg. `docker compose up -d --build terria_map`
+eg. `docker compose up -d --build terria_map`.
 
 
 ## Run Backend and Celery Workers locally:
