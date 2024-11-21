@@ -1,6 +1,6 @@
 # Developing, building, and running locally
 
-To develop the code, and make use of IDE tools such as debuggers, its recommended to first follow the instructions in the README for setting up your `.env` files and for learning how to run the application using Docker.
+To develop the code, and make use of IDE tools such as debuggers, **you must first follow the instructions in the README for setting up your `.env` files and for learning how to run the application using Docker.**
 
 We recommend PyCharm as an IDE, although others can be used we will not be able to give as much support.
 
@@ -12,11 +12,8 @@ We recommend PyCharm as an IDE, although others can be used we will not be able 
 
 
 ## Run visualisation web server locally:
-Instructions to build and run the visualisation locally can be found at [visualisation/README.md](https://github.com/GeospatialResearch/Digital-Twins/blob/master/visualisation/README.md). 
-You must have the other services other than `www` running to have full functionality. These can be running on docker or the host machine.
-The easiest way to run these is by using the command `docker compose up -d celery_worker backend`
-
-Currently, the visualisation is tightly coupled with specific versions of visualisation library [geo-visualisation-components](https://github.com/GeospatialResearch/geo-visualisation-components) and this problem is being worked on.
+There is no recommend way to run the web server locally. We strongly recommend using Docker.
+eg. `docker compose up -d --build terria_map`
 
 
 ## Run Backend and Celery Workers locally:
@@ -33,7 +30,7 @@ Currently, the visualisation is tightly coupled with specific versions of visual
     1. If you are using Linux, you will need to build the binary from source, follow the instructions at the [BG Flood repo](https://github.com/CyprienBosserelle/BG_Flood).
 1. Set the `FLOOD_MODEL_DIR` variable in your `.env` file to point to the unzipped BG Flood directory.
 1. Set the `DATA_DIR` variables in your `.env` file to point to a new directory that you want to store all the Digital Twin data files in.
-1. Start necessary supplementary services in developer mode (allowing bind mounting) with `docker compose -f docker-compose.yml -f docker-compose-dev.yml up -d message_broker geoserver www db_postgres`.
+1. Start necessary supplementary services in developer mode (allowing bind mounting) with `docker compose -f docker-compose.yml -f docker-compose-dev.yml up -d message_broker geoserver terria_map db_postgres`.
 1. You can run the backend flask service locally with the following command, using your conda environment: 
    ```bash 
    flask --app src.app run
