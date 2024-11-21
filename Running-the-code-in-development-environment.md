@@ -7,8 +7,7 @@ We recommend PyCharm as an IDE, although others can be used we will not be able 
 ## Requirements:
 * Docker
 * Anaconda or Miniconda
-* Node.js/NPM
-* PyCharm IDE
+* PyCharm IDE or an alternative
 
 
 ## Run visualisation web server locally:
