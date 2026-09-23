@@ -7,3 +7,4 @@ Anyone looking to understand the codebase and how to contribute can use this to 
 ## Table of Contents:
 * [Running the code in development environment](Running-the-code-in-development-environment)
 * [Running Unit tests](Running-Unit-Tests)
+* [Why the map has a hole at the South Pole](Why-the-map-has-a-hole-at-the-South-Pole)
