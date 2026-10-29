@@ -33,5 +33,3 @@ uses whatever a plugin provides and skips the rest.
 | `tasks` | The plugin's background jobs (long-running work such as a model run), written as Celery tasks. | Loads them into the core worker, so the worker can run them. | Now |
 | `processes` | WPS processes. Identifiers are namespaced `<plugin>.<process>` (e.g. `otakaro.medusa`) and double as the cache `process_id`. | Will list them on the core's single `/wps` endpoint. | Planned, [#412](https://github.com/GeospatialResearch/Digital-Twins/issues/412) |
 | `catalog()` | Returns the Terria catalogue group(s) the plugin contributes. | Will add them to `/terria-catalog.json`. | Planned, [#413](https://github.com/GeospatialResearch/Digital-Twins/issues/413) |
-
-`resources` is **reserved** for catchments and events. Don't use the name for anything else. Nothing is built for it until v6.
