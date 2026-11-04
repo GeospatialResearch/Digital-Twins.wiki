@@ -27,12 +27,12 @@ These are the pieces a plugin can give the core. **Optional** means each plugin 
 plugin with no web endpoints has no `blueprint`, a plugin with no background jobs has no `tasks`. At start-up the core
 uses whatever a plugin provides and skips the rest.
 
-| You provide | What it is | What the core does with it | Available |
-|---|---|---|---|
-| `blueprint` | The plugin's own web endpoints (URLs), grouped in a Flask `Blueprint`. | Adds them to the core web app, next to the core's own endpoints. | Now |
-| `tasks` | The plugin's background jobs (long-running work such as a model run), written as Celery tasks. | Loads them into the core worker, so the worker can run them. | Now |
-| `processes` | A list of `pywps.Process` instances, one per WPS process the plugin exposes. | Collects every plugin's `processes` into one PyWPS `Service` at `/wps`. See [WPS processes](#wps-processes) below. | Now, [#412](https://github.com/GeospatialResearch/Digital-Twins/issues/412) |
-| `catalog()` | Returns the Terria catalogue group(s) the plugin contributes. | Will add them to `/terria-catalog.json`. | Planned, [#413](https://github.com/GeospatialResearch/Digital-Twins/issues/413) |
+| You provide | What it is | What the core does with it | 
+|---|---|---|
+| `blueprint` | The plugin's own web endpoints (URLs), grouped in a Flask `Blueprint`. | Adds them to the core web app, next to the core's own endpoints. | 
+| `tasks` | The plugin's background jobs (long-running work such as a model run), written as Celery tasks. | Loads them into the core worker, so the worker can run them. | 
+| `processes` | A list of `pywps.Process` instances, one per WPS process the plugin exposes. | Collects every plugin's `processes` into one PyWPS `Service` at `/wps`. See [WPS processes](#wps-processes) below. | 
+| `catalog()` | A function returning a list of Terria catalogue groups. | Adds them to `/terria-catalog.json` after the GeoServer groups. See [Terria catalogue](#terria-catalogue) below. |
 
 ## WPS processes
 
@@ -52,3 +52,19 @@ my_process.supports_spatial_containment = True
 ```
 
 The core reads this flag while building the shared service and registers the process's namespaced `process_id` with the cache layer. You don't need to touch any core/global registry yourself — the opt-in lives on the process, next to the process's own logic.
+
+## Terria catalogue
+
+Define `catalog()` in the plugin's `__init__.py` or in its own `catalog.py` file.
+
+```python
+def catalog() -> list[dict]:
+    return [{"type": "group", "name": "Otakaro", "members": [
+        {"type": "wms", "name": "OpenStreetMap", "url": "https://ows.terrestris.de/osm/service", "layers": "OSM-WMS"},
+    ]}]
+```
+
+* It runs on every request to `/terria-catalog.json`, so keep it fast. The JSON is served as-is, so build URLs in Python.
+* If `catalog()` raises an error, the whole catalogue request fails.
+* Plugin groups are always shown. `EDDIE_AUTOSERVE_CATALOG` only affects the GeoServer groups.
+* Proxy domains go in the deployment's `TERRIA_ALLOW_PROXY_FOR` (comma-separated). The home camera and basemaps go in the deployment's `terriajs/catalog.json`.
