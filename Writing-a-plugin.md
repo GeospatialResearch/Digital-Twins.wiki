@@ -32,7 +32,7 @@ uses whatever a plugin provides and skips the rest.
 | `blueprint` | The plugin's own web endpoints (URLs), grouped in a Flask `Blueprint`. | Adds them to the core web app, next to the core's own endpoints. | 
 | `tasks` | The plugin's background jobs (long-running work such as a model run), written as Celery tasks. | Loads them into the core worker, so the worker can run them. | 
 | `processes` | A list of `pywps.Process` instances, one per WPS process the plugin exposes. | Collects every plugin's `processes` into one PyWPS `Service` at `/wps`. See [WPS processes](#wps-processes) below. | 
-| `catalog()` | A function returning a list of Terria catalogue groups. | Adds them to `/terria-catalog.json` before the GeoServer workspace groups. See [Terria catalogue](#terria-catalogue) below. |
+| `catalog()` | A function returning a list of Terria catalog groups. | Adds them to `/terria-catalog.json` before the GeoServer workspace groups. See [Terria catalog](#terria-catalog) below. |
 
 ## WPS processes
 
@@ -65,6 +65,6 @@ def catalog() -> list[dict]:
 ```
 
 * It runs on every request to `/terria-catalog.json`, so keep it fast. The JSON is served as-is, so build URLs in Python.
-* If `catalog()` raises an error, the whole catalogue request fails.
+* If `catalog()` raises an error, the whole catalog request fails.
 * Plugin groups are always shown, above the GeoServer groups. `EDDIE_AUTOSERVE_CATALOG` only affects the GeoServer groups.
 * Proxy domains go in the deployment's `TERRIA_ALLOW_PROXY_FOR` (comma-separated). The home camera and basemaps go in the deployment's `terriajs/catalog.json`.
