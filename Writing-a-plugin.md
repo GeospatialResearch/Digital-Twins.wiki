@@ -53,7 +53,7 @@ my_process.supports_spatial_containment = True
 
 The core reads this flag while building the shared service and registers the process's namespaced `process_id` with the cache layer. You don't need to touch any core/global registry yourself — the opt-in lives on the process, next to the process's own logic.
 
-## Terria catalogue
+## Terria catalog
 
 Define `catalog()` in the plugin's `__init__.py` or in its own `catalog.py` file.
 
