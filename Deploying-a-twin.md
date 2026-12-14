@@ -1,5 +1,3 @@
-# Deploying a twin
-
 A twin runs as one Docker Compose project. The core's `docker-compose.yml` is the production layout. Only the
 `ingress` service publishes a port, and it serves the whole twin from one web address.
 
